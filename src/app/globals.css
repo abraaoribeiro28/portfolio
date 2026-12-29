@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-ink: #17120f;
+  --color-ink-muted: #6b625c;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f3f1;
+  --color-line: #ddd7d2;
+  /* Accent for text on light surfaces: 5.2:1 against white. */
+  --color-accent: #c2410c;
+  --color-accent-vivid: #ea580c;
+
+  --radius-panel: 1.75rem;
+
+  --shadow-card: 0 12px 32px -12px rgb(60 20 0 / 0.28);
+  --shadow-glow: 0 0 36px rgb(255 190 110 / 0.55);
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-settle: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  /* Transform only, so the largest contentful element paints immediately. */
+  @keyframes settle {
+    from {
+      transform: translateY(20px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    /* Scales rem-based sizes up on very wide screens; percentages keep user zoom. */
+    font-size: clamp(100%, 0.95vw, 125%);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility bg-ember {
+  background-color: #c2410c;
+  background-image:
+    radial-gradient(60% 55% at 38% 88%, #ffab2e 0%, rgb(255 145 30 / 0.55) 38%, transparent 72%),
+    linear-gradient(135deg, #a83206 0%, #cf470a 45%, #e65a0c 100%);
 }
