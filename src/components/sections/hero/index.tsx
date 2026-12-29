@@ -3,6 +3,7 @@ import { HeroHeadline } from "./hero-headline";
 import { HeroIntro } from "./hero-intro";
 import { HeroPortrait } from "./hero-portrait";
 import { Highlights } from "./highlights";
+import "./hero.css";
 
 /**
  * Small screens stack the parts in reading order. From `lg` up they become

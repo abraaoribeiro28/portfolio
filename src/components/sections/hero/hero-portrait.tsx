@@ -11,6 +11,8 @@ export function HeroPortrait() {
         sizes="(min-width: 1024px) 57vw, (min-width: 576px) 576px, 100vw"
         loading="eager"
         fetchPriority="high"
+        data-depth="-8"
+        data-scroll="portrait"
         className="h-auto w-full"
       />
     </div>

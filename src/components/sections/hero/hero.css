@@ -1,0 +1,173 @@
+/*
+ * Hero motion. Only `opacity`, `transform`, `translate` and `scale` move, so the
+ * browser can animate off the main thread and stay smooth while scripts run.
+ * Nothing is hidden waiting for JavaScript.
+ */
+
+@property --count {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Prints the number held by `--count`, which the entrance animates from zero. */
+[data-count]::before {
+  counter-reset: count var(--count);
+  content: counter(count);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    animation: hero-rise 0.7s var(--ease) var(--delay, 0ms) backwards;
+  }
+
+  [data-reveal="line"] {
+    animation-name: hero-line;
+    animation-duration: 0.9s;
+  }
+
+  [data-reveal="backdrop"] {
+    animation-name: hero-grow;
+    animation-duration: 1.4s;
+  }
+
+  [data-count] {
+    animation: hero-count 1.1s ease-out 0.65s backwards;
+  }
+
+  /*
+   * Below `lg` the parts stack past the fold. `HeroMotion` marks the ones still
+   * off screen as `waiting`, then `shown` once they are scrolled into view.
+   */
+  @media (width < 64rem) {
+    [data-reveal="intro"],
+    [data-reveal="step"],
+    [data-reveal="contact"] {
+      animation: none;
+    }
+
+    [data-state="waiting"],
+    [data-state="waiting"] [data-count] {
+      animation: none;
+    }
+
+    /* Transparent, not `hidden`, so keyboards and screen readers reach it. */
+    [data-state="waiting"] {
+      opacity: 0;
+    }
+
+    [data-state="shown"] {
+      animation: hero-rise 0.8s var(--ease) var(--shown-delay, 0ms) backwards;
+    }
+
+    [data-reveal="step"][data-state="shown"] {
+      animation-name: hero-slide;
+    }
+
+    [data-state="shown"] [data-count] {
+      animation: hero-count 1.1s ease-out 0.2s backwards;
+    }
+  }
+
+  /* Depth while the hero scrolls away. Browsers without support skip it. */
+  @supports (animation-timeline: scroll()) {
+    [data-scroll] {
+      animation: var(--scroll-motion) linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    [data-scroll="headline"] {
+      --scroll-motion: hero-leave;
+    }
+
+    [data-scroll="portrait"] {
+      --scroll-motion: hero-zoom;
+      transform-origin: 50% 100%;
+    }
+
+    [data-scroll="ring"] {
+      --scroll-motion: hero-sink;
+    }
+
+    [data-scroll="disc"] {
+      --scroll-motion: hero-float;
+    }
+
+    /* These also have an entrance, so both animations are listed. */
+    [data-scroll][data-reveal="backdrop"] {
+      animation:
+        hero-grow 1.4s var(--ease) var(--delay, 0ms) backwards,
+        var(--scroll-motion) linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100svh;
+    }
+  }
+
+  @media (width >= 64rem) and (hover: hover) and (pointer: fine) {
+    [data-depth] {
+      transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes hero-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+}
+
+@keyframes hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+/* `scale`, because the scroll animation of the same element uses `transform`. */
+@keyframes hero-grow {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes hero-count {
+  from {
+    --count: 0;
+  }
+}
+
+@keyframes hero-leave {
+  to {
+    opacity: 0.35;
+    transform: translateY(-4.5rem);
+  }
+}
+
+@keyframes hero-zoom {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes hero-sink {
+  to {
+    transform: translateY(10rem);
+  }
+}
+
+@keyframes hero-float {
+  to {
+    transform: translateY(-7.5rem);
+  }
+}

@@ -19,20 +19,12 @@
   --shadow-card: 0 12px 32px -12px rgb(60 20 0 / 0.28);
   --shadow-glow: 0 0 36px rgb(255 190 110 / 0.55);
 
-  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-settle: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-  }
 
   /* Transform only, so the largest contentful element paints immediately. */
   @keyframes settle {
     from {
-      transform: translateY(20px);
+      transform: translateY(56px);
     }
   }
 }

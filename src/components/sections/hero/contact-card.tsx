@@ -1,5 +1,6 @@
 import { ArrowRightIcon, DownloadIcon } from "@/components/ui/icons";
 import { resume } from "@/config/site";
+import { delay } from "./delay";
 
 const buttonClass =
   "inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-[0.9375rem] @sm:px-4 font-medium whitespace-nowrap transition-colors";
@@ -7,7 +8,11 @@ const buttonClass =
 /** Serves both audiences: clients start a conversation, recruiters get the résumé. */
 export function ContactCard() {
   return (
-    <div className="max-w-xl rounded-3xl bg-surface-muted p-5 shadow-card motion-safe:animate-rise lg:max-w-none">
+    <div
+      data-reveal="contact"
+      style={delay({ entrance: 800 })}
+      className="max-w-xl rounded-3xl bg-surface-muted p-5 shadow-card lg:max-w-none"
+    >
       <p className="text-[clamp(1.25rem,5.6cqw,1.75rem)] leading-tight font-medium tracking-[-0.02em]">
         Tem um projeto ou uma vaga?
       </p>
