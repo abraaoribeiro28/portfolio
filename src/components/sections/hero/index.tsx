@@ -1,6 +1,7 @@
 import { HeroBackdrop } from "./hero-backdrop";
 import { HeroHeadline } from "./hero-headline";
 import { HeroIntro } from "./hero-intro";
+import { HeroMotion } from "./hero-motion";
 import { HeroPortrait } from "./hero-portrait";
 import { Highlights } from "./highlights";
 import "./hero.css";
@@ -12,8 +13,8 @@ import "./hero.css";
  */
 export function Hero() {
   return (
-    <section
-      aria-labelledby="hero-title"
+    <HeroMotion
+      labelledBy="hero-title"
       className="relative isolate overflow-hidden bg-ember lg:h-svh lg:max-h-[68rem] lg:min-h-[42rem] lg:[--portrait-width:min(57vw,calc((min(100svh,68rem)-5rem)*1.01))]"
     >
       <HeroBackdrop />
@@ -23,6 +24,6 @@ export function Hero() {
         <Highlights />
       </div>
       <HeroIntro />
-    </section>
+    </HeroMotion>
   );
 }
