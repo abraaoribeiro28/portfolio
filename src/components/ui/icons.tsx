@@ -116,3 +116,91 @@ export function MapPinIcon(props: IconProps) {
     </StrokeIcon>
   );
 }
+
+export function WindowIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="M3 9h18M9 9v11" />
+    </StrokeIcon>
+  );
+}
+
+export function ChatIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" />
+      <path d="M9 10h6M9 13.5h3.5" />
+    </StrokeIcon>
+  );
+}
+
+export function CardIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="2.5" y="5" width="19" height="14" rx="3" />
+      <path d="M2.5 10h19M6.5 15h3" />
+    </StrokeIcon>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </StrokeIcon>
+  );
+}
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+    </StrokeIcon>
+  );
+}
+
+export function PenIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m4 20 1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8 4 20Z" />
+      <path d="m14 6.5 3.5 3.5" />
+    </StrokeIcon>
+  );
+}
+
+export function ShieldIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.7 7 9.8 4.1-2.1 7-5.4 7-9.8V5.8L12 3Z" />
+      <path d="m9 12 2.2 2.2L15.2 10" />
+    </StrokeIcon>
+  );
+}
+
+export function SparkIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M12 4c.8 4.6 3.4 7.2 8 8-4.6.8-7.2 3.4-8 8-.8-4.6-3.4-7.2-8-8 4.6-.8 7.2-3.4 8-8Z" />
+    </StrokeIcon>
+  );
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3.5" y="5" width="17" height="15" rx="3" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </StrokeIcon>
+  );
+}
+
+export function BellIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M6 10a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" />
+      <path d="M10 19.5a2.2 2.2 0 0 0 4 0" />
+    </StrokeIcon>
+  );
+}

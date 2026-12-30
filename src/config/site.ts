@@ -67,3 +67,94 @@ export const projects: readonly Project[] = [
   },
   ...templateProjects,
 ];
+
+export type Service = {
+  id: "sites" | "systems" | "automation" | "design" | "support";
+  /** Anchor of the service on the page. */
+  anchor: string;
+  /** Short name, shown on the tab. */
+  label: string;
+  title: string;
+  description: string;
+  deliverables: readonly string[];
+  /** Button that opens an e-mail with this subject. */
+  invite: { label: string; subject: string };
+};
+
+export const services: readonly Service[] = [
+  {
+    id: "sites",
+    anchor: "servico-sites",
+    label: "Sites",
+    title: "Um site rápido, bonito e fácil de achar",
+    description:
+      "Leve no celular, preparado para o Google e simples de atualizar, da página única à loja virtual.",
+    deliverables: [
+      "Site institucional",
+      "Landing page",
+      "Loja virtual",
+      "Blog ou portal",
+    ],
+    invite: { label: "Quero um site", subject: "Quero um site" },
+  },
+  {
+    id: "systems",
+    anchor: "servico-sistemas",
+    label: "Sistemas",
+    title: "Um sistema que segue o seu jeito de trabalhar",
+    description:
+      "Chega de adaptar a rotina à ferramenta: ele nasce do seu processo e cresce junto com o negócio.",
+    deliverables: [
+      "Painel de gestão",
+      "Plataforma SaaS",
+      "Portal do cliente",
+      "Pagamento online",
+    ],
+    invite: { label: "Quero um sistema", subject: "Quero um sistema" },
+  },
+  {
+    id: "automation",
+    anchor: "servico-automacoes",
+    label: "Automações",
+    title: "O trabalho repetitivo passa a rodar sozinho",
+    description:
+      "Conecto as ferramentas que você já usa e coloco a IA para responder, agendar, cobrar e avisar.",
+    deliverables: [
+      "Robô de WhatsApp",
+      "Agentes de IA",
+      "Cobrança no Pix",
+      "Relatórios prontos",
+    ],
+    invite: { label: "Quero automatizar", subject: "Quero automatizar um processo" },
+  },
+  {
+    id: "design",
+    anchor: "servico-design",
+    label: "Design",
+    title: "Telas bonitas que qualquer um entende",
+    description:
+      "Você navega no protótipo, opina e aprova cada tela antes da primeira linha de código.",
+    deliverables: [
+      "Design de sites",
+      "Telas de sistemas",
+      "Protótipos",
+      "Redesign",
+    ],
+    invite: { label: "Quero um design", subject: "Quero um projeto de design" },
+  },
+  {
+    id: "support",
+    anchor: "servico-suporte",
+    label: "Suporte",
+    title: "Cuido do que você já tem no ar",
+    description:
+      "Assumo sites e sistemas prontos, mesmo os que não fui eu que fiz: corrijo, acelero e monitoro.",
+    deliverables: [
+      "Correções rápidas",
+      "Mais velocidade",
+      "Hospedagem",
+      "Backup e proteção",
+    ],
+    invite: { label: "Quero suporte", subject: "Quero suporte para o meu projeto" },
+  },
+];

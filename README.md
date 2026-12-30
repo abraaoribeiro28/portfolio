@@ -56,7 +56,7 @@ src
 │   ├── sections    seções da página, uma pasta por seção
 │   └── ui          peças reutilizáveis
 ├── config
-│   └── site.ts     nome, cargo, navegação, contato, redes sociais e projetos
+│   └── site.ts     nome, cargo, navegação, contato, redes sociais, projetos e serviços
 └── lib
     └── motion.ts   efeitos de rolagem e de mouse usados pelas seções
 ```

@@ -1,3 +1,5 @@
+import { PanelCurve } from "@/components/ui/panel-curve";
+
 /**
  * White area behind the intro, on large screens only. Its top edge is stepped:
  * low above the portrait, then an S-curve rises to a tab that holds the main
@@ -11,14 +13,7 @@ export function HeroPanel() {
     >
       <div className="absolute inset-x-0 top-(--step) bottom-0 rounded-panel rounded-tr-none bg-surface" />
       <div className="absolute top-0 right-0 h-[calc(var(--step)+1rem)] w-(--tab) rounded-tr-panel bg-surface" />
-      {/* The path runs past its box, under both blocks, so no seam shows. */}
-      <svg
-        viewBox="0 0 96 68"
-        preserveAspectRatio="none"
-        className="absolute top-0 right-(--tab) h-(--step) w-(--curve) overflow-visible fill-surface"
-      >
-        <path d="M0 68C54 68 42 0 96 0H104V76H0Z" />
-      </svg>
+      <PanelCurve className="absolute top-0 right-(--tab) h-(--step) w-(--curve) fill-surface" />
     </div>
   );
 }

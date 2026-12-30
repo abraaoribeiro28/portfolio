@@ -1,0 +1,210 @@
+@reference "../../../app/globals.css";
+
+/*
+ * Service folders. Each one sticks to the screen while the next slides over it,
+ * and the tabs end up side by side. The browser does all of it: no script reads
+ * the scroll. Reduced motion and short screens keep a plain list.
+ */
+@custom-variant pinned {
+  @media (prefers-reduced-motion: no-preference) and (height >= 38rem) {
+    @slot;
+  }
+}
+
+[data-services="stack"] {
+  --tab: 2.75rem;
+  --curve: 1.5rem;
+  --gap: 1.25rem;
+
+  @media (width >= 48rem) {
+    --tab: 3.5rem;
+    --curve: 3.5rem;
+  }
+
+  @media (width >= 64rem) {
+    --tab: 4.25rem;
+    --curve: 4rem;
+  }
+
+  @media (width >= 80rem) {
+    --curve: 5.5rem;
+  }
+
+  @variant pinned {
+    --height: min(100svh - 1.5rem, 56rem);
+    /* Centers the folder on screens taller than it. */
+    --top: calc((100svh - var(--height)) / 2);
+    /* Scroll distance during which a folder rests before the next covers it. */
+    --gap: 18svh;
+    --step: calc(var(--height) + var(--gap));
+  }
+}
+
+[data-services="list"] {
+  /* Rows of equal height, which the link targets below count on. */
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+
+  @variant pinned {
+    /* A grid would keep each folder from sticking past its own row. */
+    display: flex;
+    flex-direction: column;
+    view-timeline: --services block;
+  }
+}
+
+[data-services="folder"] {
+  min-height: 42rem;
+
+  @media (width >= 64rem) {
+    min-height: 36rem;
+  }
+
+  @variant pinned {
+    position: sticky;
+    top: var(--top);
+    flex: none;
+    height: var(--height);
+    min-height: 0;
+  }
+}
+
+/*
+ * Lower folders are a hair smaller and rounder, or their color would show as a
+ * thin line around the folder on top.
+ */
+[data-services="folder"] {
+  @variant pinned {
+    --under: calc((var(--count) - 1 - var(--index)) * 1px);
+    padding: 0 var(--under) var(--under);
+  }
+}
+
+[data-services="folder"]:not(:last-child) [data-services="body"] {
+  @variant pinned {
+    --round: calc(var(--radius-panel) + var(--under));
+    border-top-right-radius: var(--round);
+    border-bottom-right-radius: var(--round);
+    border-bottom-left-radius: var(--round);
+  }
+}
+
+[data-services="anchor"] {
+  position: absolute;
+  top: calc(var(--index) * (100% + var(--gap)) / var(--count));
+  scroll-margin-top: var(--top, 0.75rem);
+}
+
+/* The content of a folder sinks back while the next one covers it. */
+[data-services="folder"]:not(:last-child) [data-services="content"] {
+  @variant pinned {
+    @supports (animation-timeline: view()) {
+      --start: calc(var(--index) * var(--step) - var(--top));
+      animation: services-leave linear both;
+      animation-timeline: --services;
+      animation-range:
+        contain calc(var(--start) + var(--gap))
+        contain calc(var(--start) + var(--step));
+    }
+  }
+}
+
+/*
+ * Entrance, played once as each part is scrolled into view. `ServicesMotion`
+ * sets the states, so without script nothing is ever hidden.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Transparent, not `hidden`, so keyboards and screen readers reach it. */
+  [data-services][data-state="waiting"] {
+    opacity: 0;
+  }
+
+  [data-services][data-state="shown"] {
+    animation: services-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--delay, 0ms) backwards;
+  }
+
+  [data-services="title"][data-state="shown"] {
+    animation-name: services-unmask;
+    animation-duration: 0.9s;
+    animation-delay: 80ms;
+  }
+
+  [data-services="art"][data-state="shown"] {
+    animation-name: services-lift;
+    animation-duration: 1s;
+  }
+
+  /* The pieces of the drawing follow the sheet, one by one. */
+  [data-state="shown"] [data-art] {
+    animation: services-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(300ms + var(--order) * 90ms) backwards;
+  }
+
+  /* A cover in the color of the sheet, which uncovers the line of a chart. */
+  [data-state="shown"] [data-art="cover"] {
+    animation: services-uncover 1.4s cubic-bezier(0.65, 0, 0.35, 1) 450ms backwards;
+  }
+
+  [data-state="shown"] [data-art="grow-y"] {
+    animation-name: services-grow-y;
+    animation-duration: 0.9s;
+  }
+}
+
+[data-art="grow-y"] {
+  transform-origin: top;
+}
+
+[data-art="cover"] {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+@keyframes services-leave {
+  to {
+    opacity: 0.35;
+    transform: translateY(-4.5rem);
+  }
+}
+
+@keyframes services-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes services-unmask {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@keyframes services-lift {
+  from {
+    opacity: 0;
+    transform: translateY(9rem);
+  }
+}
+
+@keyframes services-pop {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes services-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes services-uncover {
+  from {
+    transform: scaleX(1);
+  }
+}
