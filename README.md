@@ -17,5 +17,6 @@ Portfólio de Abraão, engenheiro de software. Feito com Next.js 16 (App Router)
 - `src/components/layout`: cabeçalho e menu
 - `src/components/sections`: seções da página, uma pasta por seção
 - `src/components/ui`: peças reutilizáveis
+- `src/lib/motion.ts`: efeitos de rolagem usados pelas seções
 - `src/config/site.ts`: nome, cargo, navegação e redes sociais
 - `src/assets`: imagens importadas pelos componentes

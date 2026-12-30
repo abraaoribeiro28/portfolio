@@ -1,67 +1,15 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { MOTION_OK, revealOnScroll, whileMatching, type Effect } from "@/lib/motion";
 
-const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 /** Below `lg` the parts stack, so most of them start past the fold. */
 const STACKED = `${MOTION_OK} and (width < 64rem)`;
 const FINE_POINTER = `${MOTION_OK} and (width >= 64rem) and (hover: hover) and (pointer: fine)`;
 
-type Effect = (root: HTMLElement) => () => void;
-
-/** Runs `effect` while `query` matches. Returns a function that stops it. */
-function whileMatching(query: string, root: HTMLElement, effect: Effect) {
-  const media = window.matchMedia(query);
-  let stop: (() => void) | undefined;
-
-  const sync = () => {
-    stop?.();
-    stop = media.matches ? effect(root) : undefined;
-  };
-
-  sync();
-  media.addEventListener("change", sync);
-
-  return () => {
-    media.removeEventListener("change", sync);
-    stop?.();
-  };
-}
-
-/** Marks parts below the fold, then reveals each one the first time it shows. */
-const revealOnScroll: Effect = (root) => {
-  const parts = root.querySelectorAll<HTMLElement>(
-    '[data-reveal="result"], [data-reveal="intro"], [data-reveal="step"], [data-reveal="contact"]',
-  );
-
-  // The observer reports positions by itself, so nothing here forces a layout.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting, boundingClientRect } of entries) {
-        const part = target as HTMLElement;
-
-        if (part.dataset.state === "waiting") {
-          if (!isIntersecting) continue;
-          part.dataset.state = "shown";
-        } else if (boundingClientRect.top >= window.innerHeight) {
-          part.dataset.state = "waiting";
-          continue;
-        }
-
-        // Shown now, or already on screen from the start.
-        observer.unobserve(part);
-      }
-    },
-    { rootMargin: "0px 0px -12% 0px" },
-  );
-
-  for (const part of parts) observer.observe(part);
-
-  return () => {
-    observer.disconnect();
-    for (const part of parts) delete part.dataset.state;
-  };
-};
+const revealParts = revealOnScroll(
+  '[data-reveal="result"], [data-reveal="intro"], [data-reveal="step"], [data-reveal="contact"]',
+);
 
 /** Shifts each `data-depth` layer by up to that many pixels with the pointer. */
 const followPointer: Effect = (root) => {
@@ -104,7 +52,7 @@ export function HeroMotion({ children, className, labelledBy }: HeroMotionProps)
     if (!root) return;
 
     const stops = [
-      whileMatching(STACKED, root, revealOnScroll),
+      whileMatching(STACKED, root, revealParts),
       whileMatching(FINE_POINTER, root, followPointer),
     ];
     return () => stops.forEach((stop) => stop());
