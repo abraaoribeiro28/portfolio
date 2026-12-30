@@ -66,3 +66,15 @@
     radial-gradient(60% 55% at 38% 88%, #ffab2e 0%, rgb(255 145 30 / 0.55) 38%, transparent 72%),
     linear-gradient(135deg, #a83206 0%, #cf470a 45%, #e65a0c 100%);
 }
+
+/*
+ * The ember at night. White text needs a glow no lighter than the accent, so the
+ * amber core stays at the right edge, away from any text.
+ */
+@utility bg-ember-night {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(18% 24% at 100% 57%, rgb(255 171 46 / 0.6) 0%, transparent 100%),
+    radial-gradient(55% 48% at 100% 58%, var(--color-accent) 0%, rgb(168 50 6 / 0.6) 42%, transparent 100%),
+    radial-gradient(70% 62% at 0% 100%, var(--color-accent) 0%, rgb(168 50 6 / 0.55) 45%, transparent 100%);
+}

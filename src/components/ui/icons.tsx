@@ -99,6 +99,15 @@ export function ImageIcon(props: IconProps) {
   );
 }
 
+export function MailIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="m4 8 8 5.5L20 8" />
+    </StrokeIcon>
+  );
+}
+
 export function MapPinIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>

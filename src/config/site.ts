@@ -22,6 +22,11 @@ export const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/abraao_ribeir0/", icon: "instagram" },
 ] as const;
 
+/** The same address as in the résumé. */
+export const contact = {
+  email: "abraaobeiro@gmail.com",
+} as const;
+
 export const resume = {
   href: "/curriculo-abraao-ribeiro.pdf",
   fileName: "Curriculo-Abraao-Ribeiro.pdf",

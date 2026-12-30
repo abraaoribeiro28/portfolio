@@ -1,0 +1,53 @@
+/*
+ * Footer entrance, played once as each part is scrolled into view. Only
+ * `opacity` and `transform` move. `FooterMotion` sets the states, so without
+ * script nothing is ever hidden.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Transparent, not `hidden`, so keyboards and screen readers reach it. */
+  [data-footer][data-state="waiting"] {
+    animation: none;
+    opacity: 0;
+  }
+
+  [data-footer][data-state="shown"] {
+    animation: footer-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--delay, 0ms) backwards;
+  }
+
+  [data-footer="title"][data-state="shown"] {
+    animation-name: footer-unmask;
+    animation-duration: 0.9s;
+  }
+
+  /* The word stays still and hides its letters until they rise, one by one. */
+  [data-footer="wordmark"][data-state="shown"] {
+    animation: none;
+  }
+
+  [data-state="shown"] > [data-footer="letter"] {
+    animation: footer-unmask 1.1s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--index) * 70ms) backwards;
+  }
+
+  /* Trails a little behind the pointer. */
+  [data-footer="light"] {
+    transition:
+      translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s ease-out;
+  }
+}
+
+@keyframes footer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+/* The parent clips it, so it needs no fade, which would cost more to draw. */
+@keyframes footer-unmask {
+  from {
+    transform: translateY(110%);
+  }
+}
