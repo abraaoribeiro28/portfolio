@@ -1,0 +1,245 @@
+@reference "../../../app/globals.css";
+
+/*
+ * Projects carousel. The stage sticks to the screen while its tall runway
+ * scrolls by, and that scroll drives the cards sideways. Only `opacity`,
+ * `transform` and `translate` move. Reduced motion, short screens and browsers
+ * that cannot run it keep the grid, where every card is visible.
+ */
+@custom-variant pinned {
+  @media (prefers-reduced-motion: no-preference) and (height >= 34rem) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+
+    /* Set by `ProjectsMotion` when scroll timelines are missing. */
+    [data-scrubbed] & {
+      @slot;
+    }
+  }
+}
+
+[data-projects="runway"] {
+  --edge: 1.25rem;
+  --gap: 1.25rem;
+  --stagger: 2.5rem;
+  --visible: 1;
+  /* Scroll distance per card, as a multiple of the distance the card moves. */
+  --pace: 1.3;
+
+  /* All distances come from the card width, so nothing is measured in script. */
+  --card: calc(
+    (100cqw - 2 * var(--edge) - (var(--visible) - 1) * var(--gap)) / var(--visible)
+  );
+  --step: calc(var(--card) + var(--gap));
+  --steps: calc(var(--count) - var(--visible));
+  /* The extra fraction keeps the last card still before the page moves on. */
+  --span: calc(var(--steps) + 0.35);
+
+  @media (width >= 48rem) {
+    --edge: 2rem;
+    --visible: 2;
+    --pace: 1;
+  }
+
+  @media (width >= 64rem) {
+    --edge: 3rem;
+    --gap: 2.5rem;
+    --stagger: 4rem;
+    --visible: 3;
+  }
+
+  @media (height < 44rem) {
+    --stagger: 1.25rem;
+  }
+
+  @variant pinned {
+    height: calc(100svh + var(--span) * var(--step) * var(--pace));
+    view-timeline: --projects block;
+  }
+}
+
+[data-projects="stage"] {
+  @variant pinned {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: clamp(1.5rem, 4svh, 3rem);
+    overflow: clip;
+  }
+}
+
+[data-projects="track"] {
+  grid-template-columns: repeat(var(--visible), minmax(0, 1fr));
+
+  @variant pinned {
+    --from: 0;
+    --length: var(--steps);
+    display: flex;
+    flex: 0 1 38rem;
+    align-items: flex-start;
+    min-height: 0;
+    animation: projects-slide linear both;
+  }
+}
+
+[data-projects="card"] {
+  /* 1 when the card enters with the section, 0 when the carousel brings it. */
+  --enters: 1;
+  min-height: 27rem;
+
+  @media (width >= 48rem) {
+    &:nth-child(even) {
+      margin-top: var(--stagger);
+    }
+  }
+
+  @variant pinned {
+    /* 0 for the first card that starts off screen, negative for those before. */
+    --turn: calc(var(--index) - var(--visible));
+    --enters: clamp(0, -1 * var(--turn), 1);
+    /* Cards that enter with the section are past their carousel rise by then. */
+    --from: calc(var(--turn) - var(--enters) * 10);
+    /* Longer than one card, so it is still settling when the next one shows. */
+    --length: 1.2;
+
+    flex: none;
+    width: var(--card);
+    height: calc(100% - var(--stagger));
+    min-height: 0;
+    animation: projects-rise linear both;
+
+    &:nth-child(even) {
+      margin-top: var(--stagger);
+    }
+  }
+}
+
+/*
+ * Pointing at a card dims the others and brings its cover closer. Browsers
+ * only refresh `:hover` once scrolling stops, so `ProjectsMotion` marks the card.
+ */
+@media (hover: hover) {
+  [data-projects="card"] article {
+    transition: opacity 0.35s ease-out;
+  }
+
+  [data-projects="track"]:has([data-hovered]) article:not([data-hovered]) {
+    opacity: 0.45;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-projects="cover"] {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-hovered] [data-projects="cover"] {
+      transform: scale(1.06);
+    }
+  }
+}
+
+/*
+ * Entrance, played once as each part is scrolled into view. `ProjectsMotion`
+ * sets the states, so without script nothing is ever hidden.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Transparent, not `hidden`, so keyboards and screen readers reach it. */
+  [data-enter][data-state="waiting"] {
+    animation: none;
+    opacity: 0;
+  }
+
+  [data-enter][data-state="shown"] {
+    animation: projects-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-enter="title"][data-state="shown"] {
+    animation-name: projects-title;
+    animation-duration: 0.9s;
+    animation-delay: 80ms;
+  }
+
+  [data-enter="card"][data-state="waiting"] {
+    opacity: calc(1 - var(--enters));
+  }
+
+  [data-enter="card"][data-state="shown"] {
+    animation-name: projects-card;
+    animation-duration: 1s;
+    /* One after the other in each row. */
+    animation-delay: calc(mod(var(--index), var(--visible)) * 130ms);
+  }
+}
+
+/* On short screens the cards need all the height the pinned stage has. */
+[data-projects="intro"] {
+  @variant pinned {
+    @media (height < 44rem) and (width < 64rem) {
+      display: none;
+    }
+  }
+}
+
+/* `--from` and `--length` are counted in cards; both drivers read them. */
+[data-projects="track"],
+[data-projects="card"] {
+  @variant pinned {
+    @supports (animation-timeline: view()) {
+      animation-timeline: --projects;
+      animation-range:
+        contain calc(var(--from) / var(--span) * 100%)
+        contain calc((var(--from) + var(--length)) / var(--span) * 100%);
+    }
+  }
+
+  /* One second stands for one card, and the delay picks the frame to show. */
+  [data-scrubbed] & {
+    animation-duration: calc(var(--length) * 1s);
+    animation-delay: calc((var(--from) - var(--progress, 0) * var(--span)) * 1s);
+    animation-play-state: paused;
+  }
+}
+
+@keyframes projects-slide {
+  to {
+    transform: translateX(calc(var(--steps) * var(--step) * -1));
+  }
+}
+
+/*
+ * The track brings the card in from the side, so it always keeps its distance
+ * from the one before. Adding the rise makes it come from the bottom corner.
+ */
+@keyframes projects-rise {
+  from {
+    opacity: 0;
+    transform: translateY(85%);
+    animation-timing-function: cubic-bezier(0.4, 1, 0.75, 1);
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
+@keyframes projects-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes projects-title {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@keyframes projects-card {
+  from {
+    opacity: calc(1 - var(--enters));
+    transform: translateY(calc(var(--enters) * 9rem));
+  }
+}

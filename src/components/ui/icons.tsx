@@ -89,6 +89,16 @@ export function DownloadIcon(props: IconProps) {
   );
 }
 
+export function ImageIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="m4 18 5-5 3 3 4-4.5 5 5" />
+    </StrokeIcon>
+  );
+}
+
 export function MapPinIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
