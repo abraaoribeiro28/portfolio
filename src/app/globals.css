@@ -51,6 +51,13 @@
       scroll-behavior: auto;
     }
   }
+
+  /* Layers moved by `followPointer`. */
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) and (hover: hover) and (pointer: fine) {
+    [data-depth] {
+      transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
 }
 
 @utility bg-ember {

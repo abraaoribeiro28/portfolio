@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
+import { SocialLinks } from "@/components/ui/social-links";
 import { siteConfig } from "@/config/site";
 import { delay } from "./delay";
-import { SocialLinks } from "./social-links";
 
 const titleLines = ["Ideias ", "que viram ", "software"] as const;
 

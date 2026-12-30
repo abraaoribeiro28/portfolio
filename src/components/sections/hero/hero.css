@@ -104,12 +104,6 @@
       animation-range: normal, 0 100svh;
     }
   }
-
-  @media (width >= 64rem) and (hover: hover) and (pointer: fine) {
-    [data-depth] {
-      transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  }
 }
 
 @keyframes hero-rise {

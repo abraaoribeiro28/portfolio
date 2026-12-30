@@ -1,4 +1,6 @@
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+/** Large screens with a mouse, where layers can follow the pointer. */
+export const FINE_POINTER = `${MOTION_OK} and (width >= 64rem) and (hover: hover) and (pointer: fine)`;
 
 export type Effect = (root: HTMLElement) => () => void;
 
@@ -58,3 +60,29 @@ export function revealOnScroll(selector: string): Effect {
     };
   };
 }
+
+/**
+ * Shifts each `data-depth` layer by up to that many pixels with the pointer.
+ * `globals.css` smooths the movement.
+ */
+export const followPointer: Effect = (root) => {
+  const layers = [...root.querySelectorAll<HTMLElement>("[data-depth]")];
+
+  const shift = (ratio: number) => {
+    for (const layer of layers) {
+      layer.style.translate = `${(Number(layer.dataset.depth) * ratio).toFixed(1)}px`;
+    }
+  };
+  const onMove = (event: PointerEvent) =>
+    shift((event.clientX / window.innerWidth) * 2 - 1);
+  const onLeave = () => shift(0);
+
+  root.addEventListener("pointermove", onMove, { passive: true });
+  root.addEventListener("pointerleave", onLeave);
+
+  return () => {
+    root.removeEventListener("pointermove", onMove);
+    root.removeEventListener("pointerleave", onLeave);
+    for (const layer of layers) layer.style.translate = "";
+  };
+};

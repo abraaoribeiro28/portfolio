@@ -1,38 +1,20 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { MOTION_OK, revealOnScroll, whileMatching, type Effect } from "@/lib/motion";
+import {
+  FINE_POINTER,
+  followPointer,
+  MOTION_OK,
+  revealOnScroll,
+  whileMatching,
+} from "@/lib/motion";
 
 /** Below `lg` the parts stack, so most of them start past the fold. */
 const STACKED = `${MOTION_OK} and (width < 64rem)`;
-const FINE_POINTER = `${MOTION_OK} and (width >= 64rem) and (hover: hover) and (pointer: fine)`;
 
 const revealParts = revealOnScroll(
   '[data-reveal="result"], [data-reveal="intro"], [data-reveal="step"], [data-reveal="contact"]',
 );
-
-/** Shifts each `data-depth` layer by up to that many pixels with the pointer. */
-const followPointer: Effect = (root) => {
-  const layers = [...root.querySelectorAll<HTMLElement>("[data-depth]")];
-
-  const shift = (ratio: number) => {
-    for (const layer of layers) {
-      layer.style.translate = `${(Number(layer.dataset.depth) * ratio).toFixed(1)}px`;
-    }
-  };
-  const onMove = (event: PointerEvent) =>
-    shift((event.clientX / window.innerWidth) * 2 - 1);
-  const onLeave = () => shift(0);
-
-  root.addEventListener("pointermove", onMove, { passive: true });
-  root.addEventListener("pointerleave", onLeave);
-
-  return () => {
-    root.removeEventListener("pointermove", onMove);
-    root.removeEventListener("pointerleave", onLeave);
-    for (const layer of layers) layer.style.translate = "";
-  };
-};
 
 type HeroMotionProps = {
   children: ReactNode;
