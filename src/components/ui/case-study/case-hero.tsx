@@ -71,7 +71,7 @@ export function CaseHero({ name, lead, repository, highlights, children }: CaseH
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
             <p className="mt-5 text-white/75">
-              Projeto de estudo de código aberto, para rodar na sua máquina.
+              Código aberto, para rodar na sua máquina.
             </p>
           </div>
           <ul className="divide-y divide-white/20 border-y border-white/20">

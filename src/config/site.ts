@@ -81,7 +81,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "Cluster Drive",
-    sector: "Projeto de estudo · Código aberto",
+    sector: "Código aberto",
     description:
       "Várias contas do Google Drive em um painel só, com o espaço somado e envio direto para a conta com mais folga.",
     tags: ["Google Drive API", "OAuth 2.0", "Laravel", "Livewire"],
@@ -90,7 +90,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "BalanceMe",
-    sector: "Projeto de estudo · Código aberto",
+    sector: "Código aberto",
     description:
       "Finanças pessoais que você registra conversando no Telegram. Uma IA local entende a frase e sugere a categoria.",
     tags: ["IA local", "Bot no Telegram", "Docker", "Laravel"],
