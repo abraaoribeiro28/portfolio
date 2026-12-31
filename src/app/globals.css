@@ -94,6 +94,23 @@
   background-image: radial-gradient(60% 50% at 80% 100%, var(--color-accent-vivid) 0%, rgb(234 88 12 / 0.4) 40%, transparent 75%);
 }
 
+/*
+ * From cold coal to live ember, for a path that leads to the present: downwards
+ * on small screens, to the right on large ones. White text is readable on it,
+ * except on the amber core in the corner.
+ */
+@utility bg-ember-climb {
+  background-image:
+    radial-gradient(11rem 6.5rem at 100% 100%, var(--color-amber) 0%, rgb(255 145 30 / 0.5) 38%, transparent 100%),
+    linear-gradient(180deg, var(--color-ink) 8%, var(--color-coal) 48%, var(--color-accent) 88%);
+
+  @variant lg {
+    background-image:
+      radial-gradient(22rem 8rem at 100% 100%, var(--color-amber) 0%, rgb(255 145 30 / 0.5) 38%, transparent 100%),
+      linear-gradient(100deg, var(--color-ink) 10%, var(--color-coal) 52%, var(--color-accent) 92%);
+  }
+}
+
 /* Dotted paper of a drawing board. */
 @utility bg-dots {
   background-image: radial-gradient(var(--color-line) 1.5px, transparent 1.5px);

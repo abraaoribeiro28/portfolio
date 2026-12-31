@@ -9,24 +9,23 @@ import {
   whileMatching,
 } from "@/lib/motion";
 
-const revealParts = revealOnScroll(
-  '[data-services="title"], [data-services="part"], [data-services="art"]',
-);
-
-type ServicesMotionProps = {
+type SectionMotionProps = {
   children: ReactNode;
   className: string;
   id: string;
   labelledBy: string;
+  /** Selector of the parts revealed on scroll. Their styles live in the section CSS. */
+  reveal: string;
 };
 
 /** Reveals the parts on scroll and follows the mouse. The children stay server-rendered. */
-export function ServicesMotion({
+export function SectionMotion({
   children,
   className,
   id,
   labelledBy,
-}: ServicesMotionProps) {
+  reveal,
+}: SectionMotionProps) {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -34,11 +33,11 @@ export function ServicesMotion({
     if (!root) return;
 
     const stops = [
-      whileMatching(MOTION_OK, root, revealParts),
+      whileMatching(MOTION_OK, root, revealOnScroll(reveal)),
       whileMatching(FINE_POINTER, root, followPointer),
     ];
     return () => stops.forEach((stop) => stop());
-  }, []);
+  }, [reveal]);
 
   return (
     <section

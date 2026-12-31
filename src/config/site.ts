@@ -10,9 +10,9 @@ export const siteConfig = {
 } as const;
 
 export const navItems = [
-  { label: "Sobre", href: "#sobre" },
   { label: "Projetos", href: "#projetos" },
   { label: "Serviços", href: "#servicos" },
+  { label: "Sobre", href: "#sobre" },
   { label: "Contato", href: "#contato" },
 ] as const;
 
@@ -158,3 +158,71 @@ export const services: readonly Service[] = [
     invite: { label: "Quero suporte", subject: "Quero suporte para o meu projeto" },
   },
 ];
+
+export type Job = {
+  period: string;
+  company: string;
+  role: string;
+  /** What stands out in this job. */
+  focus: { title: string; detail: string };
+  highlights: readonly string[];
+  tags: readonly string[];
+};
+
+/** Oldest first. The staircase has room for three. */
+export const career: readonly Job[] = [
+  {
+    period: "2020 – 2024",
+    company: "Pbsoft",
+    role: "Desenvolvedor Full Stack",
+    focus: {
+      title: "Sistemas mais rápidos",
+      detail:
+        "Em sistemas de prefeituras e câmaras, cortei consultas de 180 para 28 e reorganizei código e estrutura.",
+    },
+    highlights: [
+      "Relatórios pesados processados em filas",
+      "Integrações para projetos do Sebrae",
+    ],
+    tags: ["Laravel", "Livewire", "Redis", "Docker"],
+  },
+  {
+    period: "2024 – 2025",
+    company: "Datafy Solutions",
+    role: "Engenheiro de Software",
+    focus: {
+      title: "Dados em grande volume",
+      detail:
+        "Serviço em gRPC e TypeScript que processa dados financeiros em larga escala.",
+    },
+    highlights: [
+      "APIs para plataforma de investimentos",
+      "Carteira, rentabilidade e gráficos",
+      "Coleta automática de históricos",
+    ],
+    tags: ["Laravel", "Livewire", "TypeScript", "gRPC", "Python"],
+  },
+  {
+    period: "2025 – hoje",
+    company: "ADAC Softwares",
+    role: "Engenheiro de Software",
+    focus: {
+      title: "Automação com agentes de IA",
+      detail:
+        "No WhatsApp, eles anotam pedidos, calculam o frete e atualizam o ERP do cliente.",
+    },
+    highlights: [
+      "Processos manuais automatizados com n8n",
+      "Deploy automático, com testes a cada versão",
+      "GerenciaVet, para clínicas veterinárias",
+      "ERP para delivery",
+    ],
+    tags: ["Laravel", "Livewire", "React", "Next.js", "n8n", "Docker"],
+  },
+];
+
+export const education = {
+  course: "Análise e Desenvolvimento de Sistemas",
+  school: "Cruzeiro do Sul",
+  year: 2024,
+} as const;

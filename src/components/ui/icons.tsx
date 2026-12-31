@@ -196,6 +196,15 @@ export function CalendarIcon(props: IconProps) {
   );
 }
 
+export function GraduationIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m12 4.5 10 5-10 5-10-5 10-5Z" />
+      <path d="M6 11.5v4.8c0 1.3 2.7 2.7 6 2.7s6-1.4 6-2.7v-4.8M22 9.5V15" />
+    </StrokeIcon>
+  );
+}
+
 export function BellIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>

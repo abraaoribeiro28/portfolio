@@ -1,0 +1,92 @@
+@reference "../../../app/globals.css";
+
+/*
+ * About section. Everything is visible without script: `SectionMotion` sets the
+ * states, and only `opacity` and `transform` move.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* The paragraph is read along with the scroll. The browser drives it. */
+  @supports (animation-timeline: view()) {
+    [data-about="statement"] {
+      view-timeline: --statement block;
+    }
+
+    [data-about="phrase"] {
+      --start: calc(12% + var(--index) * 5%);
+      animation: about-light linear both;
+      animation-timeline: --statement;
+      animation-range: cover var(--start) cover calc(var(--start) + 10%);
+    }
+  }
+
+  /* Transparent, not `hidden`, so keyboards and screen readers reach it. */
+  [data-about][data-state="waiting"] {
+    opacity: 0;
+  }
+
+  [data-about][data-state="shown"] {
+    animation: about-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-about="title"][data-state="shown"] {
+    animation-name: about-unmask;
+    animation-duration: 0.9s;
+    animation-delay: 80ms;
+  }
+
+  /*
+   * On large screens the steps grow out of the floor instead: their outlines
+   * start at the bottom and slide up. The first step is the last one to come
+   * into view, so it is the one that starts all three.
+   */
+  @media (width >= 64rem) {
+    [data-about="step"][data-state] {
+      animation: none;
+      opacity: 1;
+    }
+
+    [data-about="stairs"]:has([data-about="step"]:first-child[data-state="waiting"])
+      [data-about="edge"] {
+      transform: translateY(100%);
+    }
+
+    /* Or the corners of the panel would show around the outlines. */
+    [data-about="stairs"]:has([data-about="step"]:first-child[data-state="waiting"])
+      [data-about="ember"] {
+      opacity: 0;
+    }
+
+    [data-about="stairs"]:has([data-about="step"]:first-child[data-state="shown"])
+      [data-about="edge"] {
+      animation: about-climb 1.1s cubic-bezier(0.22, 1, 0.36, 1)
+        calc(var(--index) * 140ms) backwards;
+    }
+  }
+}
+
+/* As dark as `ink-muted`, so the text is readable before it is lit. */
+@keyframes about-light {
+  from {
+    opacity: 0.62;
+  }
+}
+
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes about-unmask {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@keyframes about-climb {
+  from {
+    transform: translateY(100%);
+  }
+}

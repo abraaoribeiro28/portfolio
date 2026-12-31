@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { Badge } from "@/components/ui/badge";
+import { SectionMotion } from "@/components/ui/section-motion";
 import { services } from "@/config/site";
 import { ServiceFolder } from "./service-folder";
-import { ServicesMotion } from "./services-motion";
 import "./services.css";
 
 /**
@@ -11,9 +11,10 @@ import "./services.css";
  */
 export function Services() {
   return (
-    <ServicesMotion
+    <SectionMotion
       id="servicos"
       labelledBy="services-title"
+      reveal='[data-services="title"], [data-services="part"], [data-services="art"]'
       className="@container bg-surface"
     >
       <header className="flex flex-col gap-4 px-5 pt-12 pb-10 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-12 lg:pt-20 lg:pb-12">
@@ -73,6 +74,6 @@ export function Services() {
           />
         ))}
       </div>
-    </ServicesMotion>
+    </SectionMotion>
   );
 }
