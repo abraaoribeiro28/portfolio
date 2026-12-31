@@ -1,13 +1,13 @@
 import { Logo } from "@/components/ui/logo";
-import { navItems, siteConfig } from "@/config/site";
+import { homeAnchor, navItems, siteConfig } from "@/config/site";
 import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-8">
-      {/* A plain anchor: the logo returns to the top of this single page. */}
+      {/* A plain anchor: at home, the logo only scrolls back to the top. */}
       <a
-        href="#conteudo"
+        href={homeAnchor("conteudo")}
         aria-label={`${siteConfig.name}, voltar ao início`}
         className="grid size-11 place-items-center rounded-full text-white"
       >

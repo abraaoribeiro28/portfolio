@@ -9,10 +9,14 @@ export const siteConfig = {
     "Portfólio de Abraão, engenheiro de software. Sistemas e sites modernos, rápidos e simples de usar.",
 } as const;
 
+/** Address of a home page section that also works from the other pages. */
+export const homeAnchor = (id: string) => `/#${id}`;
+
+/** The contact area is the footer, present on every page. */
 export const navItems = [
-  { label: "Projetos", href: "#projetos" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Sobre", href: "#sobre" },
+  { label: "Projetos", href: homeAnchor("projetos") },
+  { label: "Serviços", href: homeAnchor("servicos") },
+  { label: "Sobre", href: homeAnchor("sobre") },
   { label: "Contato", href: "#contato" },
 ] as const;
 
