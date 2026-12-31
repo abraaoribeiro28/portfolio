@@ -22,9 +22,11 @@ export const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/abraao_ribeir0/", icon: "instagram" },
 ] as const;
 
-/** The same address as in the résumé. */
+/** The same address and phone as in the résumé. */
 export const contact = {
   email: "abraaobeiro@gmail.com",
+  /** Opens a chat with the first message already written. */
+  whatsapp: `https://wa.me/5583986580190?text=${encodeURIComponent("Oi, Abraão! Vi seu portfólio e quero conversar.")}`,
 } as const;
 
 export const resume = {

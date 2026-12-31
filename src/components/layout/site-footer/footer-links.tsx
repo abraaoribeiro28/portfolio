@@ -1,4 +1,4 @@
-import { DownloadIcon, MailIcon } from "@/components/ui/icons";
+import { DownloadIcon, MailIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { contact, navItems, resume } from "@/config/site";
 
 /** The footer is the contact area, so it does not link to itself. */
@@ -40,6 +40,20 @@ export function FooterLinks() {
                 <MailIcon className="size-4" />
               </span>
               {contact.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp (abre em nova aba)"
+              className={linkClass}
+            >
+              <span className={iconClass}>
+                <WhatsAppIcon className="size-4" />
+              </span>
+              WhatsApp
             </a>
           </li>
           <li>
