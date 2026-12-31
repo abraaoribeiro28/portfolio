@@ -10,6 +10,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, position }: ProjectCardProps) {
   const { name, sector, description, tags, cover, href } = project;
+  const isExternal = href?.startsWith("http");
 
   return (
     <article data-enter="card" className="group relative flex h-full flex-col">
@@ -22,15 +23,18 @@ export function ProjectCard({ project, position }: ProjectCardProps) {
             <p className="text-sm text-ink-muted">{sector}</p>
             <h3 className="mt-1 text-2xl leading-tight font-medium tracking-[-0.025em] transition-colors duration-300 group-data-hovered:text-accent">
               {href ? (
-                // Stretched over the card, so the cover is clickable too.
+                // Stretched over the card, so the cover is clickable too. A plain
+                // anchor also for pages of this site: it adds no script to the home.
                 <a
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
                   className="after:absolute after:inset-0 after:rounded-panel focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-current"
                 >
                   {name}
-                  <span className="sr-only"> (abre em nova aba)</span>
+                  {isExternal && (
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  )}
                 </a>
               ) : (
                 name
@@ -42,7 +46,7 @@ export function ProjectCard({ project, position }: ProjectCardProps) {
               aria-hidden="true"
               className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-accent transition-colors duration-300 group-data-hovered:border-accent group-data-hovered:bg-accent group-data-hovered:text-white"
             >
-              <ArrowRightIcon className="size-5 -rotate-45 transition-transform duration-300 group-data-hovered:rotate-0" />
+              <ArrowRightIcon className={`size-5 transition-transform duration-300 ${isExternal ? "-rotate-45 group-data-hovered:rotate-0" : "group-data-hovered:translate-x-0.5"}`} />
             </span>
           )}
         </div>

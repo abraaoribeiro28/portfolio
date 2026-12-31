@@ -46,8 +46,8 @@ export function Projects() {
               data-enter
               className="max-w-md text-pretty text-ink-muted lg:text-lg"
             >
-              Sistemas que levei da ideia até a produção, cada um para resolver
-              um problema específico.
+              Sistemas que tirei do papel, cada um para resolver um problema
+              específico.
             </p>
           </header>
 

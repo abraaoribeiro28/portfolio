@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import clusterDriveCover from "@/assets/cluster-drive-cover.webp";
 import cronoraCover from "@/assets/cronora-cover.webp";
 
 export const siteConfig = {
@@ -38,6 +39,9 @@ export const resume = {
   fileName: "Curriculo-Abraao-Ribeiro.pdf",
 } as const;
 
+export const clusterDriveRepository =
+  "https://github.com/abraaoribeiro28/ClusterDrive";
+
 export type Project = {
   name: string;
   sector: string;
@@ -45,15 +49,15 @@ export type Project = {
   tags: readonly string[];
   /** Without a cover, the card shows a placeholder. */
   cover?: StaticImageData;
-  /** Without an address, the card is not a link. */
+  /** A page of this site or another site. Without it, the card is not a link. */
   href?: string;
 };
 
 /** Stand-ins until the real projects are written. Replace them one by one. */
 const templateProjects = Array.from(
-  { length: 6 },
+  { length: 5 },
   (_, index): Project => ({
-    name: `Projeto ${index + 2}`,
+    name: `Projeto ${index + 3}`,
     sector: "Categoria",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
@@ -70,6 +74,15 @@ export const projects: readonly Project[] = [
     tags: ["Laravel", "Livewire", "PostgreSQL", "Docker"],
     cover: cronoraCover,
     href: "https://cronora.app",
+  },
+  {
+    name: "Cluster Drive",
+    sector: "Projeto de estudo · Código aberto",
+    description:
+      "Várias contas do Google Drive em um painel só, com o espaço somado e envio direto para a conta com mais folga.",
+    tags: ["Laravel", "Livewire", "Google Drive API", "SQLite"],
+    cover: clusterDriveCover,
+    href: "/projetos/cluster-drive",
   },
   ...templateProjects,
 ];

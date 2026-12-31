@@ -1,0 +1,47 @@
+/*
+ * Case study entrance, played once as each part is scrolled into view. Only
+ * `opacity` and `transform` move. `SectionMotion` sets the states, so without
+ * script nothing is ever hidden.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Transparent, not `hidden`, so keyboards and screen readers reach it. */
+  [data-case][data-state="waiting"] {
+    opacity: 0;
+  }
+
+  [data-case][data-state="shown"] {
+    animation: case-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-case="title"][data-state="shown"] {
+    animation-name: case-unmask;
+    animation-duration: 0.9s;
+    animation-delay: 80ms;
+  }
+
+  /* The pieces of the file leave one after the other. */
+  [data-state="shown"] [data-case="piece"] {
+    animation: case-send 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes case-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes case-unmask {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@keyframes case-send {
+  from {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+}

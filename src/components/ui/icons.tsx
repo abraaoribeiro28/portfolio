@@ -196,6 +196,24 @@ export function SparkIcon(props: IconProps) {
   );
 }
 
+export function ServerIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3.5" y="4" width="17" height="7" rx="2.5" />
+      <rect x="3.5" y="13" width="17" height="7" rx="2.5" />
+      <path d="M7.5 7.5h.01M7.5 16.5h.01" />
+    </StrokeIcon>
+  );
+}
+
+export function CloudIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.02A4 4 0 0 1 17.5 18.5H7Z" />
+    </StrokeIcon>
+  );
+}
+
 export function CalendarIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
