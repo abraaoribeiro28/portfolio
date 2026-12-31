@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import balanceMeCover from "@/assets/balance-me-cover.webp";
 import clusterDriveCover from "@/assets/cluster-drive-cover.webp";
 import cronoraCover from "@/assets/cronora-cover.webp";
 
@@ -42,6 +43,9 @@ export const resume = {
 export const clusterDriveRepository =
   "https://github.com/abraaoribeiro28/ClusterDrive";
 
+export const balanceMeRepository =
+  "https://github.com/abraaoribeiro28/BalanceMe";
+
 export type Project = {
   name: string;
   sector: string;
@@ -55,9 +59,9 @@ export type Project = {
 
 /** Stand-ins until the real projects are written. Replace them one by one. */
 const templateProjects = Array.from(
-  { length: 5 },
+  { length: 4 },
   (_, index): Project => ({
-    name: `Projeto ${index + 3}`,
+    name: `Projeto ${index + 4}`,
     sector: "Categoria",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
@@ -83,6 +87,15 @@ export const projects: readonly Project[] = [
     tags: ["Google Drive API", "OAuth 2.0", "Laravel", "Livewire"],
     cover: clusterDriveCover,
     href: "/projetos/cluster-drive",
+  },
+  {
+    name: "BalanceMe",
+    sector: "Projeto de estudo · Código aberto",
+    description:
+      "Finanças pessoais que você registra conversando no Telegram. Uma IA local entende a frase e sugere a categoria.",
+    tags: ["IA local", "Bot no Telegram", "Docker", "Laravel"],
+    cover: balanceMeCover,
+    href: "/projetos/balance-me",
   },
   ...templateProjects,
 ];

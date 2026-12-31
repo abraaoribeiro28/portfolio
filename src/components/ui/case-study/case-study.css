@@ -23,6 +23,23 @@
   [data-state="shown"] [data-case="piece"] {
     animation: case-send 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
+
+  /* The messages of a conversation arrive in order. */
+  [data-state="shown"] [data-case="bubble"] {
+    animation: case-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-state="shown"] [data-case="bubble"]:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+
+  [data-state="shown"] [data-case="bubble"]:nth-child(3) {
+    animation-delay: 0.7s;
+  }
+
+  [data-state="shown"] [data-case="bubble"]:nth-child(4) {
+    animation-delay: 1.05s;
+  }
 }
 
 @keyframes case-rise {
