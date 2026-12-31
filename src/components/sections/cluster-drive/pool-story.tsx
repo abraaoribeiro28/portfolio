@@ -1,7 +1,7 @@
 import { SectionMotion } from "@/components/ui/section-motion";
 import { ACCOUNT_LIMIT, accounts, formatGb } from "./accounts";
-import { CaseHeading } from "./case-heading";
-import { CASE_PARTS } from "./parts";
+import { CaseHeading } from "@/components/ui/case-study/case-heading";
+import { CASE_PARTS } from "@/components/ui/case-study/parts";
 
 const used = accounts.reduce((total, account) => total + account.used, 0);
 const limit = accounts.length * ACCOUNT_LIMIT;

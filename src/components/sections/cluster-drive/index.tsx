@@ -1,12 +1,12 @@
 import { BalanceStory } from "./balance-story";
-import { CaseHero } from "./case-hero";
 import { Details } from "./details";
 import { FilesStory } from "./files-story";
+import { Hero } from "./hero";
+import { Install } from "./install";
 import { PoolStory } from "./pool-story";
-import { RunIt } from "./run-it";
 import { TokenStory } from "./token-story";
 import { UploadStory } from "./upload-story";
-import "./cluster-drive.css";
+import "@/components/ui/case-study/case-study.css";
 
 /**
  * Case study of Cluster Drive. The facts come from its source code, and the
@@ -15,14 +15,14 @@ import "./cluster-drive.css";
 export function ClusterDrive() {
   return (
     <>
-      <CaseHero />
+      <Hero />
       <PoolStory />
       <UploadStory />
       <BalanceStory />
       <TokenStory />
       <FilesStory />
       <Details />
-      <RunIt />
+      <Install />
     </>
   );
 }

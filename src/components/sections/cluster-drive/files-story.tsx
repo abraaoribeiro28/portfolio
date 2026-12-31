@@ -1,10 +1,10 @@
 import { SectionMotion } from "@/components/ui/section-motion";
 import files from "@/assets/cluster-drive/files.webp";
 import mobileFiles from "@/assets/cluster-drive/mobile-files.webp";
-import { CaseHeading } from "./case-heading";
-import { Notes } from "./notes";
-import { CASE_PARTS } from "./parts";
-import { PhoneScreen, WindowScreen } from "./screens";
+import { CaseHeading } from "@/components/ui/case-study/case-heading";
+import { Notes } from "@/components/ui/case-study/notes";
+import { CASE_PARTS } from "@/components/ui/case-study/parts";
+import { PhoneScreen, WindowScreen } from "@/components/ui/case-study/screens";
 
 const notes = [
   {

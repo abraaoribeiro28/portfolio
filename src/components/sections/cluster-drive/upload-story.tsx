@@ -1,9 +1,9 @@
 import { SectionMotion } from "@/components/ui/section-motion";
 import uploadProgress from "@/assets/cluster-drive/upload-progress.webp";
-import { CaseHeading } from "./case-heading";
-import { Notes } from "./notes";
-import { CASE_PARTS } from "./parts";
-import { PanelScreen } from "./screens";
+import { CaseHeading } from "@/components/ui/case-study/case-heading";
+import { Notes } from "@/components/ui/case-study/notes";
+import { CASE_PARTS } from "@/components/ui/case-study/parts";
+import { PanelScreen } from "@/components/ui/case-study/screens";
 import { UploadBefore, UploadNow } from "./upload-flow";
 
 const notes = [

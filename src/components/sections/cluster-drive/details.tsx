@@ -1,13 +1,12 @@
-import Image, { type StaticImageData } from "next/image";
-import type { ReactNode } from "react";
+import { Detail, DetailScreen } from "@/components/ui/case-study/detail";
 import { CheckIcon } from "@/components/ui/icons";
 import { SectionMotion } from "@/components/ui/section-motion";
 import disconnect from "@/assets/cluster-drive/disconnect.webp";
 import firstAccess from "@/assets/cluster-drive/first-access.webp";
 import preview from "@/assets/cluster-drive/preview.webp";
 import trash from "@/assets/cluster-drive/trash.webp";
-import { CaseHeading } from "./case-heading";
-import { CASE_PARTS } from "./parts";
+import { CaseHeading } from "@/components/ui/case-study/case-heading";
+import { CASE_PARTS } from "@/components/ui/case-study/parts";
 
 export function Details() {
   return (
@@ -37,7 +36,7 @@ export function Details() {
           text="Imagem, vídeo, áudio, PDF e texto abrem no próprio painel. O arquivo é exibido isolado, sem poder mexer no resto da página."
           className="md:col-span-2 lg:col-span-4"
         >
-          <Screen
+          <DetailScreen
             src={preview}
             alt="Foto aberta em uma janela sobre a lista de arquivos"
             sizes="(min-width: 64rem) 64vw, 94vw"
@@ -49,7 +48,7 @@ export function Details() {
           text="Só cria o administrador quem tem o código mostrado no terminal. Depois disso, a página se fecha."
           className="lg:col-span-2"
         >
-          <Screen
+          <DetailScreen
             src={firstAccess}
             alt="Tela de primeiro acesso, que pede o código antes dos dados do administrador"
             sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 46vw, 94vw"
@@ -61,7 +60,7 @@ export function Details() {
           text="Até 20 pedidos saem ao mesmo tempo. O que falhar continua marcado, com um aviso."
           className="lg:col-span-3"
         >
-          <Screen
+          <DetailScreen
             src={trash}
             alt="Confirmação para mover quatro arquivos selecionados para a lixeira"
             sizes="(min-width: 64rem) 46vw, (min-width: 48rem) 46vw, 94vw"
@@ -73,7 +72,7 @@ export function Details() {
           text="Desconectar uma conta também cancela o acesso no Google. Nenhum arquivo é apagado."
           className="lg:col-span-3"
         >
-          <Screen
+          <DetailScreen
             src={disconnect}
             alt="Confirmação para desconectar uma conta, com o aviso de que nada é apagado"
             sizes="(min-width: 64rem) 46vw, (min-width: 48rem) 46vw, 94vw"
@@ -96,49 +95,6 @@ export function Details() {
         </Detail>
       </ul>
     </SectionMotion>
-  );
-}
-
-type DetailProps = {
-  title: string;
-  text: string;
-  className: string;
-  children: ReactNode;
-};
-
-function Detail({ title, text, className, children }: DetailProps) {
-  return (
-    <li
-      data-case="part"
-      className={`flex flex-col overflow-clip rounded-panel bg-surface-muted ${className}`}
-    >
-      <div className="p-5 lg:p-8">
-        <h3 className="text-2xl leading-tight font-medium tracking-[-0.025em]">{title}</h3>
-        <p className="mt-2 max-w-xl leading-snug text-pretty text-ink-muted lg:text-lg lg:leading-snug">
-          {text}
-        </p>
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col justify-end pl-5 lg:pl-8">{children}</div>
-    </li>
-  );
-}
-
-type ScreenProps = {
-  src: StaticImageData;
-  alt: string;
-  sizes: string;
-  className: string;
-};
-
-/** Runs off the bottom right corner of the card. */
-function Screen({ src, alt, sizes, className }: ScreenProps) {
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      sizes={sizes}
-      className={`w-full rounded-tl-2xl object-cover shadow-card ring-1 ring-ink/10 ${className}`}
-    />
   );
 }
 

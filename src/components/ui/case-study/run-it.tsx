@@ -1,29 +1,20 @@
+import type { ReactNode } from "react";
 import { ArrowRightIcon, GitHubIcon } from "@/components/ui/icons";
 import { SectionMotion } from "@/components/ui/section-motion";
-import { clusterDriveRepository, homeAnchor } from "@/config/site";
+import { homeAnchor } from "@/config/site";
 import { CaseHeading } from "./case-heading";
-import { Notes } from "./notes";
+import { Notes, type Note } from "./notes";
 import { CASE_PARTS } from "./parts";
 
-const commands = [
-  `git clone ${clusterDriveRepository}.git`,
-  "cd ClusterDrive",
-  "composer setup",
-  "composer dev",
-] as const;
+type RunItProps = {
+  repository: string;
+  commands: readonly string[];
+  notes: readonly Note[];
+  /** How the project is installed, in a sentence or two. */
+  children: ReactNode;
+};
 
-const notes = [
-  {
-    title: "Precisa de uma credencial",
-    text: "Quem instala cria a própria chave no Google Cloud. O passo a passo está no README.",
-  },
-  {
-    title: "O limite do Google",
-    text: "Em modo de teste, só entram contas cadastradas, e cada uma precisa ser reconectada a cada sete dias.",
-  },
-] as const;
-
-export function RunIt() {
+export function RunIt({ repository, commands, notes, children }: RunItProps) {
   return (
     <SectionMotion
       id="instalar"
@@ -42,12 +33,11 @@ export function RunIt() {
               </>
             }
           >
-            Não existe uma versão no ar: cada pessoa instala a sua, e os dados
-            ficam com ela. São quatro comandos.
+            {children}
           </CaseHeading>
           <div data-case="part" className="mt-7 flex flex-wrap gap-3">
             <a
-              href={clusterDriveRepository}
+              href={repository}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-14 items-center gap-3 rounded-full bg-accent px-7 font-medium text-white transition-colors hover:bg-ink"

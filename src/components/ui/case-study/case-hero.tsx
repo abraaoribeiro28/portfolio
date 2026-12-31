@@ -1,36 +1,24 @@
-import {
-  ArrowRightIcon,
-  CloudIcon,
-  GitHubIcon,
-  LayersIcon,
-  ShieldIcon,
-} from "@/components/ui/icons";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+import { ArrowRightIcon, GitHubIcon } from "@/components/ui/icons";
 import { PanelCurve } from "@/components/ui/panel-curve";
-import { clusterDriveRepository, homeAnchor } from "@/config/site";
-import mobileOverview from "@/assets/cluster-drive/mobile-overview.webp";
-import overview from "@/assets/cluster-drive/overview.webp";
-import { PhoneScreen, WindowScreen } from "./screens";
+import { homeAnchor } from "@/config/site";
 
-const highlights = [
-  {
-    Icon: CloudIcon,
-    title: "Envio direto ao Google",
-    text: "Arquivos grandes vão em partes, sem passar pelo servidor.",
-  },
-  {
-    Icon: ShieldIcon,
-    title: "OAuth 2.0 com renovação automática",
-    text: "O acesso de cada conta é guardado com criptografia.",
-  },
-  {
-    Icon: LayersIcon,
-    title: "Distribuição automática",
-    text: "O painel escolhe a conta com mais espaço livre.",
-  },
-] as const;
+type CaseHeroProps = {
+  name: string;
+  lead: string;
+  repository: string;
+  /** What the project does best, not the stack. */
+  highlights: readonly {
+    Icon: ComponentType<SVGProps<SVGSVGElement>>;
+    title: string;
+    text: string;
+  }[];
+  /** Screens at the bottom, cropped by the panel. */
+  children: ReactNode;
+};
 
 /** `--tab` follows the navigation width set in `SiteHeader`, as in the home hero. */
-export function CaseHero() {
+export function CaseHero({ name, lead, repository, highlights, children }: CaseHeroProps) {
   return (
     <section
       aria-labelledby="case-title"
@@ -67,14 +55,13 @@ export function CaseHero() {
               id="case-title"
               className="text-[clamp(3rem,14vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.04em] lg:text-[clamp(4rem,7.4vw,7.5rem)]"
             >
-              Cluster Drive
+              {name}
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-snug text-pretty text-white/85 lg:text-2xl">
-              Várias contas do Google Drive em um painel só: o espaço somado, os
-              arquivos juntos e o envio sem trocar de conta.
+              {lead}
             </p>
             <a
-              href={clusterDriveRepository}
+              href={repository}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex min-h-14 items-center gap-3 rounded-full bg-white px-7 font-medium text-ink transition-colors hover:bg-accent hover:text-white"
@@ -111,22 +98,7 @@ export function CaseHero() {
 
         {/* The panel crops the screen, as if it kept rising. `flow-root` keeps the
             negative margin inside, or it would pull the next section up. */}
-        <div className="mt-10 flow-root lg:mt-14">
-          <PhoneScreen
-            src={mobileOverview}
-            alt="Visão geral no celular: 35,1 GB usados de 60 GB, somando quatro contas"
-            sizes="20rem"
-            className="mx-auto -mb-40 max-w-80 sm:hidden"
-          />
-          <WindowScreen
-            src={overview}
-            path="/dashboard/overview"
-            alt="Visão geral: espaço somado de quatro contas, uso de cada uma, tipos de arquivo e atividade recente"
-            sizes="(min-width: 64rem) 94vw, 92vw"
-            preload
-            className="-mb-6 hidden sm:block lg:-mb-16"
-          />
-        </div>
+        <div className="mt-10 flow-root lg:mt-14">{children}</div>
       </div>
     </section>
   );

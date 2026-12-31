@@ -2,10 +2,10 @@ import { SectionMotion } from "@/components/ui/section-motion";
 import uploadManual from "@/assets/cluster-drive/upload-manual.webp";
 import uploadPlan from "@/assets/cluster-drive/upload-plan.webp";
 import { ACCOUNT_LIMIT, accounts, formatGb } from "./accounts";
-import { CaseHeading } from "./case-heading";
-import { Notes } from "./notes";
-import { CASE_PARTS } from "./parts";
-import { PanelScreen } from "./screens";
+import { CaseHeading } from "@/components/ui/case-study/case-heading";
+import { Notes } from "@/components/ui/case-study/notes";
+import { CASE_PARTS } from "@/components/ui/case-study/parts";
+import { PanelScreen } from "@/components/ui/case-study/screens";
 
 const notes = [
   {
