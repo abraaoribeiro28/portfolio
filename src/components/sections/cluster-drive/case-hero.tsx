@@ -1,14 +1,32 @@
-import { ArrowRightIcon, GitHubIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  CloudIcon,
+  GitHubIcon,
+  LayersIcon,
+  ShieldIcon,
+} from "@/components/ui/icons";
 import { PanelCurve } from "@/components/ui/panel-curve";
 import { clusterDriveRepository, homeAnchor } from "@/config/site";
 import mobileOverview from "@/assets/cluster-drive/mobile-overview.webp";
 import overview from "@/assets/cluster-drive/overview.webp";
 import { PhoneScreen, WindowScreen } from "./screens";
 
-const facts = [
-  { term: "O que é", detail: "Projeto de estudo, com código aberto" },
-  { term: "Onde roda", detail: "Na máquina de quem instala" },
-  { term: "Feito com", detail: "Laravel, Livewire, Tailwind e SQLite" },
+const highlights = [
+  {
+    Icon: CloudIcon,
+    title: "Envio direto ao Google",
+    text: "Arquivos grandes vão em partes, sem passar pelo servidor.",
+  },
+  {
+    Icon: ShieldIcon,
+    title: "OAuth 2.0 com renovação automática",
+    text: "O acesso de cada conta é guardado com criptografia.",
+  },
+  {
+    Icon: LayersIcon,
+    title: "Distribuição automática",
+    text: "O painel escolhe a conta com mais espaço livre.",
+  },
 ] as const;
 
 /** `--tab` follows the navigation width set in `SiteHeader`, as in the home hero. */
@@ -32,7 +50,7 @@ export function CaseHero() {
       {/* On small screens the text spans the width, so the glow stays below it. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-3/5 bg-linear-to-b from-ink from-80% to-transparent lg:hidden"
+        className="absolute inset-x-0 top-0 -z-10 h-3/4 bg-linear-to-b from-ink from-80% to-transparent sm:h-3/5 lg:hidden"
       />
 
       <div className="px-5 pt-28 sm:px-8 lg:px-9 lg:pt-36">
@@ -65,15 +83,30 @@ export function CaseHero() {
               Ver o código no GitHub
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
+            <p className="mt-5 text-white/75">
+              Projeto de estudo de código aberto, para rodar na sua máquina.
+            </p>
           </div>
-          <dl className="divide-y divide-white/20 border-y border-white/20">
-            {facts.map(({ term, detail }) => (
-              <div key={term} className="flex justify-between gap-6 py-3">
-                <dt className="shrink-0 text-white/75">{term}</dt>
-                <dd className="text-right font-medium text-balance">{detail}</dd>
-              </div>
+          <ul className="divide-y divide-white/20 border-y border-white/20">
+            {highlights.map(({ Icon, title, text }) => (
+              <li key={title} className="flex items-center gap-4 py-4">
+                <span
+                  aria-hidden="true"
+                  className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent"
+                >
+                  <Icon className="size-6" />
+                </span>
+                <div>
+                  <h2 className="text-lg leading-tight font-medium tracking-[-0.01em] lg:text-xl">
+                    {title}
+                  </h2>
+                  <p className="mt-1 leading-snug text-pretty text-white/85">
+                    {text}
+                  </p>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
 
         {/* The panel crops the screen, as if it kept rising. `flow-root` keeps the

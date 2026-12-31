@@ -80,7 +80,7 @@ export const projects: readonly Project[] = [
     sector: "Projeto de estudo · Código aberto",
     description:
       "Várias contas do Google Drive em um painel só, com o espaço somado e envio direto para a conta com mais folga.",
-    tags: ["Laravel", "Livewire", "Google Drive API", "SQLite"],
+    tags: ["Google Drive API", "OAuth 2.0", "Laravel", "Livewire"],
     cover: clusterDriveCover,
     href: "/projetos/cluster-drive",
   },
